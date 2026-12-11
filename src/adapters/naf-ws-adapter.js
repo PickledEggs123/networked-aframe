@@ -86,6 +86,7 @@ class WSAdapter {
 
       NAF.log.write('Attempting to connect to ws');
       const socket = (self.socket = new WebSocket(self.wsUrl));
+      socket.extensions = "permessage-deflate";
       socket.id = random();
 
       socket.addEventListener('open', () => {
